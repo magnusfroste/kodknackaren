@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kodknäckaren – kryptering, chiffer och moduloräkning</title>
+  <meta name="description" content="Utmaning i matte och teknik för åk 7–9: knäck Caesarchiffer med frekvensanalys, räkna modulo, kryptera med Vigenère och förstå öppna nycklar (RSA).">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#3b3486">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Kodknäckaren</h1>
+      <p class="lead">Kryptering är matematik. Lås meddelanden, knäck andras chiffer och se varför stora primtal skyddar dig på nätet. För dig som vill mer: varje station börjar på åk 7-nivå och klättrar till <b>Kluring</b>.</p>
+      <div class="stations">
+        <button class="station" data-go="caesar" type="button"><span class="emoji" aria-hidden="true">◎</span><b>Caesarhjulet</b><small>flytta bokstäver – och knäck det</small><em class="reach" id="reach-caesar"></em><i id="star-caesar"></i></button>
+        <button class="station" data-go="frekvens" type="button"><span class="emoji" aria-hidden="true">%</span><b>Frekvensjakten</b><small>staplarna avslöjar nyckeln</small><em class="reach" id="reach-frekvens"></em><i id="star-frekvens"></i></button>
+        <button class="station" data-go="klocka" type="button"><span class="emoji" aria-hidden="true">◷</span><b>Klockräkning</b><small>modulo, cykler och inverser</small><em class="reach" id="reach-klocka"></em><i id="star-klocka"></i></button>
+        <button class="station" data-go="vigenere" type="button"><span class="emoji" aria-hidden="true">▦</span><b>Vigenère</b><small>ett nyckelord i stället för en nyckel</small><em class="reach" id="reach-vigenere"></em><i id="star-vigenere"></i></button>
+        <button class="station" data-go="nycklar" type="button"><span class="emoji" aria-hidden="true">⚿</span><b>Öppna nycklar</b><small>hänglås, primtal och mini-RSA</small><em class="reach" id="reach-nycklar"></em><i id="star-nycklar"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">★</span><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <div class="row homefoot">
+        <button class="ghost" data-go="info" type="button">För läraren</button>
+        <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+      </div>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="caesar" hidden data-title="Caesarhjulet"></section>
+    <section class="screen st" id="frekvens" hidden data-title="Frekvensjakten"></section>
+    <section class="screen st" id="klocka" hidden data-title="Klockräkning"></section>
+    <section class="screen st" id="vigenere" hidden data-title="Vigenère"></section>
+    <section class="screen st" id="nycklar" hidden data-title="Öppna nycklar"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card infocard">
+        <p><b>Kodknäckaren</b> är för elever i åk 7–9 som tycker att de vanliga uppgifterna är för lätta. Varje station har en modell att utforska först (ett chifferhjul, ett stapeldiagram, en klocka, en Vigenère-tabell och mini-RSA) och en förutsägelse innan uppgifterna börjar. Sedan kommer sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till <b>Kluring</b> (en försmak av gymnasiet). Två missar ger en lättare uppgift, och en uppgift man missat kommer tillbaka som repetition. Ledtrådar finns i tre steg; den som klarar sig utan ledtrådar får en extra stjärna. Fyra rätt i rad gör en station klar.</p>
+        <h3>Det här tränar appen (Lgr22)</h3>
+        <ul class="lgr">
+          <li><b>MA.7-9.1.1</b> Reella tal och deras egenskaper samt talens användning i matematiska situationer. <span>– moduloräkning, rester, primtal och faktorisering i RSA.</span></li>
+          <li><b>MA.7-9.2.4</b> Mönster i talföljder och geometriska mönster samt hur de konstrueras, beskrivs och uttrycks generellt. <span>– cykler i sista siffran, nyckelordets upprepning, avstånd i Kasiskis metod.</span></li>
+          <li><b>MA.7-9.4.3</b> Tabeller, diagram och grafer samt hur de tolkas och används för att beskriva resultat av egna och andras undersökningar, såväl med som utan digitala verktyg. <span>– frekvensanalys med stapeldiagram.</span></li>
+          <li><b>MA.7-9.6.1</b> Strategier för att lösa matematiska problem i olika situationer och inom olika ämnesområden samt värdering av valda strategier och metoder. <span>– pröva alla nycklar eller tänka smart, Utmaningar med flera vägar.</span></li>
+          <li><b>TK.7-9.1.2</b> Möjligheter, risker och säkerhet vid teknikanvändning i samhället, däribland vid lagring av data. <span>– varför enkla chiffer inte skyddar, https och öppna nycklar.</span></li>
+        </ul>
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol>
+          <li>Visa Caesarhjulet på tavlan, låt klassen kryptera en hälsning och låt en annan grupp knäcka den utan nyckel.</li>
+          <li>Eleverna arbetar i par med Frekvensjakten och Klockräkning i 10–15 minuter; den som når Kluring förklarar sin väg för en annan grupp.</li>
+          <li>Avsluta med Öppna nycklar: hur kan två främlingar dela en hemlighet över ett öppet nät? Diskutera: borde polisen kunna läsa krypterade chattar – och vad händer då med allas säkerhet?</li>
+        </ol>
+        <p class="fine">Alfabetet har 29 bokstäver (A–Ö, A = 0). Prickarna i Frekvensjakten bygger på appens egna svenska texter. Inget konto, ingen reklam. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

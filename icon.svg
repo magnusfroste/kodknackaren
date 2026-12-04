@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#3b3486"/>
+  <circle cx="256" cy="256" r="178" fill="#f1f0f7"/>
+  <circle cx="256" cy="256" r="122" fill="#d9d5f0"/>
+  <circle cx="256" cy="256" r="66" fill="#fff"/>
+  <g fill="#3b3486" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="46" text-anchor="middle">
+    <text x="256" y="122">A</text><text x="392" y="272">B</text><text x="256" y="420">C</text><text x="120" y="272">D</text>
+  </g>
+  <g fill="#b4501a" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="40" text-anchor="middle">
+    <text x="256" y="178">D</text><text x="336" y="270">E</text><text x="256" y="364">F</text><text x="176" y="270">G</text>
+  </g>
+  <path d="M246 196h20v50h-20z" fill="#b4501a"/>
+  <circle cx="256" cy="268" r="24" fill="#b4501a"/><circle cx="256" cy="268" r="9" fill="#fff"/>
+</svg>
